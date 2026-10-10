@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARSENAL — Every Weapon in the Web Design Toolkit</title>
+  <meta name="description" content="ARSENAL is a live interactive showcase of a web design toolkit: spring-physics motion demos, design intelligence, interaction patterns, and QA tooling. Touch everything.">
+  <meta name="theme-color" content="#020617">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#motion-lab">Skip to content</a>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
+
+  <header class="nav">
+    <a class="nav-wordmark" href="#top" data-nav>ARSENAL<span class="nav-dot">.</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#motion-lab" data-nav>Motion Lab</a>
+      <a href="#design" data-nav>Design</a>
+      <a href="#patterns" data-nav>Patterns</a>
+      <a href="#qa" data-nav>QA</a>
+    </nav>
+    <span class="nav-badge">v1.0</span>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="hero-kicker reveal"><span class="pulse-dot" aria-hidden="true"></span>Live interactive showcase</p>
+        <h1 class="hero-title" id="hero-title">ARSENAL</h1>
+        <p class="hero-sub reveal">Every weapon in the web design toolkit. <strong>Live.</strong><br>Touch everything on this page — the site <em>is</em> the demo.</p>
+        <div class="hero-cta reveal">
+          <a href="#motion-lab" class="btn btn-primary" data-nav data-magnetic><span>Enter the Motion Lab</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12m0 0l-5-5m5 5l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#design" class="btn btn-ghost" data-nav data-magnetic><span>Design intel</span></a>
+        </div>
+        <dl class="hero-stats reveal">
+          <div class="stat"><dt>06</dt><dd>live motion demos</dd></div>
+          <div class="stat"><dt>07</dt><dd>interaction patterns</dd></div>
+          <div class="stat"><dt>04</dt><dd>QA tools</dd></div>
+        </dl>
+      </div>
+      <a class="scroll-hint" href="#motion-lab" data-nav aria-label="Scroll to Motion Lab"><span></span></a>
+    </section>
+
+    <!-- ============ 01 MOTION LAB ============ -->
+    <section class="section" id="motion-lab" aria-labelledby="motion-lab-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <h2 class="section-title kinetic" id="motion-lab-title">Motion Lab</h2>
+          <p class="section-lede reveal">Spring physics you can touch. Every demo below is live — hover, tap, drag, rate.</p>
+        </div>
+
+        <div class="demo-grid">
+          <article class="demo-card reveal" data-cursor="Touch">
+            <header class="demo-card-head"><h3>Magnetic Button</h3><span class="tag">spring</span></header>
+            <div class="demo-stage" id="stage-magnetic">
+              <button class="btn btn-primary" data-magnetic><span>Hover me</span></button>
+            </div>
+            <p class="demo-note">Follows your cursor inside a radius, snaps back with elastic ease.</p>
+          </article>
+
+          <article class="demo-card reveal" data-cursor="Touch">
+            <header class="demo-card-head"><h3>Ripple Feedback</h3><span class="tag">touch</span></header>
+            <div class="demo-stage" id="stage-ripple">
+              <button class="btn btn-violet ripple-btn"><span>Click me</span></button>
+            </div>
+            <p class="demo-note">Click spawns an expanding ripple from the exact click point.</p>
+          </article>
+
+          <article class="demo-card reveal" data-cursor="Touch">
+            <header class="demo-card-head"><h3>Tap to Expand</h3><span class="tag">spring</span></header>
+            <div class="demo-stage">
+              <div class="expand-card" id="expand-card">
+                <button class="expand-toggle" id="expand-toggle" aria-expanded="false" aria-controls="expand-body">
+                  <span>Spring easing, explained</span>
+                  <svg class="expand-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="expand-body" id="expand-body">
+                  <div class="expand-inner">
+                    <p>A spring overshoots its target, then settles — that tiny bounce is what makes motion feel physical instead of robotic. Used for cards, modals, and anything that enters the screen.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="demo-note">The card breathes open with a spring curve, not a linear slide.</p>
+          </article>
+
+          <article class="demo-card reveal" data-cursor="Drag">
+            <header class="demo-card-head"><h3>Drag to Dismiss</h3><span class="tag">gesture</span></header>
+            <div class="demo-stage drag-zone">
+              <div class="drag-card" id="drag-card" role="button" tabindex="0" aria-label="Draggable card. Drag it away to dismiss, or press Enter.">
+                <strong>Drag me away</strong>
+                <span>Fling past the edge to dismiss — let go gently and I spring back.</span>
+              </div>
+              <button class="btn btn-ghost btn-sm is-hidden" id="drag-restore"><span>Restore card</span></button>
+            </div>
+            <p class="demo-note">Velocity-aware: a fast flick dismisses, a slow release springs home.</p>
+          </article>
+
+          <article class="demo-card reveal" data-cursor="Watch">
+            <header class="demo-card-head"><h3>Number Counter</h3><span class="tag">scroll</span></header>
+            <div class="demo-stage">
+              <div class="counter" aria-live="polite"><span id="counter-num">0</span><span class="counter-suffix">+</span></div>
+              <p class="counter-label">pixels of polish, animated on scroll into view</p>
+            </div>
+            <p class="demo-note">Eases out exponentially — fast start, soft landing on the final value.</p>
+          </article>
+
+          <article class="demo-card reveal" data-cursor="Rate">
+            <header class="demo-card-head"><h3>Star Rating</h3><span class="tag">input</span></header>
+            <div class="demo-stage">
+              <div class="stars" id="star-rating" role="radiogroup" aria-label="Rate this demo">
+                <button role="radio" aria-checked="false" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7l-5.9 3.1 1.2-6.6L2.4 9.6l6.7-.9L12 2.6z"/></svg></button>
+                <button role="radio" aria-checked="false" aria-label="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7l-5.9 3.1 1.2-6.6L2.4 9.6l6.7-.9L12 2.6z"/></svg></button>
+                <button role="radio" aria-checked="false" aria-label="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7l-5.9 3.1 1.2-6.6L2.4 9.6l6.7-.9L12 2.6z"/></svg></button>
+                <button role="radio" aria-checked="false" aria-label="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7l-5.9 3.1 1.2-6.6L2.4 9.6l6.7-.9L12 2.6z"/></svg></button>
+                <button role="radio" aria-checked="false" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7l-5.9 3.1 1.2-6.6L2.4 9.6l6.7-.9L12 2.6z"/></svg></button>
+              </div>
+              <p class="stars-label" id="stars-label">Hover to preview, click to rate</p>
+            </div>
+            <p class="demo-note">Hover previews the fill; a click locks it in with a springy pop.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 DESIGN INTELLIGENCE ============ -->
+    <section class="section" id="design" aria-labelledby="design-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <h2 class="section-title kinetic" id="design-title">Design Intelligence</h2>
+          <p class="section-lede reveal">Theory-grounded color and type. Click any swatch to copy its hex.</p>
+        </div>
+
+        <div class="swatch-grid reveal">
+          <button class="swatch" data-hex="#020617" style="--sw:#020617"><span class="swatch-chip"></span><span class="swatch-name">Void</span><span class="swatch-hex">#020617</span><span class="swatch-role">dominant ground</span></button>
+          <button class="swatch" data-hex="#0F172A" style="--sw:#0F172A"><span class="swatch-chip"></span><span class="swatch-name">Surface</span><span class="swatch-hex">#0F172A</span><span class="swatch-role">elevated cards</span></button>
+          <button class="swatch" data-hex="#22C55E" style="--sw:#22C55E"><span class="swatch-chip"></span><span class="swatch-name">Signal Green</span><span class="swatch-hex">#22C55E</span><span class="swatch-role">primary accent</span></button>
+          <button class="swatch" data-hex="#8B5CF6" style="--sw:#8B5CF6"><span class="swatch-chip"></span><span class="swatch-name">Violet</span><span class="swatch-hex">#8B5CF6</span><span class="swatch-role">secondary accent</span></button>
+          <button class="swatch" data-hex="#F8FAFC" style="--sw:#F8FAFC"><span class="swatch-chip"></span><span class="swatch-name">Paper</span><span class="swatch-hex">#F8FAFC</span><span class="swatch-role">primary text</span></button>
+          <button class="swatch" data-hex="#94A3B8" style="--sw:#94A3B8"><span class="swatch-chip"></span><span class="swatch-name">Muted</span><span class="swatch-hex">#94A3B8</span><span class="swatch-role">secondary text</span></button>
+        </div>
+
+        <div class="theory-card reveal">
+          <h3>Why this palette works</h3>
+          <p><strong>Split-complementary harmony.</strong> Signal green's true complement is magenta — violet sits adjacent to magenta on the wheel, so pairing green with violet creates color tension without a clash. The near-black navy ground (<span class="mono">#020617</span>) makes both accents luminous instead of loud, and every text pairing clears 4.5:1 contrast. Green signals energy and "go" (CTAs, success states); violet signals creativity and premium (highlights, ratings). One dominant ground, two disciplined accents — never more.</p>
+        </div>
+
+        <div class="type-grid">
+          <article class="type-card reveal">
+            <span class="type-tag">Display — Space Grotesk</span>
+            <p class="type-display">Design is intelligence made visible.</p>
+            <p class="type-use">Headlines, hero, section titles. Geometric, technical, confident.</p>
+          </article>
+          <article class="type-card reveal">
+            <span class="type-tag">Body — IBM Plex Sans</span>
+            <p class="type-body">Good interfaces explain themselves. Every label earns its place, every paragraph respects the reader's time, and hierarchy does the heavy lifting before a single word is read.</p>
+            <p class="type-use">Body copy, descriptions, UI text. Neutral, highly legible at small sizes.</p>
+          </article>
+          <article class="type-card reveal">
+            <span class="type-tag">Code — JetBrains Mono</span>
+            <p class="type-mono">$ npx lighthouse https://site.com<br>--preset=desktop --view</p>
+            <p class="type-use">Commands, hex values, labels. Tabular figures keep numbers aligned.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 PATTERNS ============ -->
+    <section class="section" id="patterns" aria-labelledby="patterns-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">03</span>
+          <h2 class="section-title kinetic" id="patterns-title">Patterns</h2>
+          <p class="section-lede reveal">Seven field-tested interaction patterns. Several are running on this page right now.</p>
+        </div>
+
+        <div class="pattern-grid">
+          <article class="pattern-card reveal">
+            <span class="pattern-num">P1</span>
+            <h3>Inertial smooth scroll</h3>
+            <p>Weighted, physical scroll feel via Lenis — synced to the animation ticker, bypassed under reduced-motion.</p>
+            <button class="btn btn-ghost btn-sm" id="btn-top"><span>Back to top — feel it</span></button>
+          </article>
+
+          <article class="pattern-card reveal">
+            <span class="pattern-num">P2</span>
+            <h3>Kinetic typography</h3>
+            <p>Headlines reveal word-by-word from a clipped mask. Never on body copy.</p>
+            <p class="kinetic-sample" id="kinetic-sample">Motion explains hierarchy.</p>
+            <button class="btn btn-ghost btn-sm" id="btn-kinetic-replay"><span>Replay reveal</span></button>
+          </article>
+
+          <article class="pattern-card reveal">
+            <span class="pattern-num">P3</span>
+            <h3>Contextual cursor</h3>
+            <p>A dot-and-ring cursor that morphs by context. The system cursor is never hidden.</p>
+            <div class="cursor-pad" data-cursor="View"><span>Hover me — watch the ring</span></div>
+          </article>
+
+          <article class="pattern-card reveal">
+            <span class="pattern-num">P4</span>
+            <h3>Scroll reveals</h3>
+            <p>Fade and slide on entry — transform and opacity only, never layout properties.</p>
+            <div class="reveal-tile" id="reveal-tile"><span>scroll-triggered</span></div>
+            <button class="btn btn-ghost btn-sm" id="btn-reveal-replay"><span>Replay</span></button>
+          </article>
+
+          <article class="pattern-card reveal">
+            <span class="pattern-num">P5</span>
+            <h3>Micro-interactions</h3>
+            <p>Every hover, focus, and tap animated with one easing vocabulary. Highest ROI pattern.</p>
+            <p><a class="dir-link" href="#patterns" data-nav>Directional underline link</a></p>
+            <button class="chip" id="chip-demo"><span>Springy chip</span></button>
+          </article>
+
+          <article class="pattern-card reveal">
+            <span class="pattern-num">P6</span>
+            <h3>Grain texture</h3>
+            <p>An SVG turbulence overlay — the cheapest premium signal in web design.</p>
+            <button class="btn btn-ghost btn-sm" id="btn-grain" aria-pressed="true"><span>Hide grain</span></button>
+          </article>
+
+          <article class="pattern-card reveal">
+            <span class="pattern-num">P7</span>
+            <h3>Static first frame</h3>
+            <p>This page is complete with JavaScript disabled — no blank heroes, no FOUC. Preview the reduced-motion experience:</p>
+            <button class="btn btn-ghost btn-sm" id="btn-reduced" aria-pressed="false"><span>Simulate reduced motion</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 QA TOOLKIT ============ -->
+    <section class="section" id="qa" aria-labelledby="qa-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">04</span>
+          <h2 class="section-title kinetic" id="qa-title">QA Toolkit</h2>
+          <p class="section-lede reveal">Every build ships through these four gates. Click a command to copy it.</p>
+        </div>
+
+        <div class="qa-grid">
+          <article class="qa-card reveal">
+            <svg class="qa-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 13l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 14a8 8 0 1116 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="14" r="1.6" fill="currentColor"/></svg>
+            <h3>Lighthouse</h3>
+            <p>Scores performance, accessibility, best practices, and SEO. Run before every client delivery — report scores honestly, never spin a bad one.</p>
+            <button class="code-copy" data-copy="npx lighthouse https://site.com --view"><code>npx lighthouse https://site.com --view</code><span class="copy-hint">copy</span></button>
+          </article>
+
+          <article class="qa-card reveal">
+            <svg class="qa-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 4l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/></svg>
+            <h3>SVGO</h3>
+            <p>Strips bloat from SVGs — editor metadata, hidden layers, redundant precision. Smaller files, identical rendering.</p>
+            <button class="code-copy" data-copy="npx svgo -f assets/icons"><code>npx svgo -f assets/icons</code><span class="copy-hint">copy</span></button>
+          </article>
+
+          <article class="qa-card reveal">
+            <svg class="qa-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M3 17l5-4 4 3 4-4 5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>sharp-cli</h3>
+            <p>Resizes and compresses raster images from the terminal. Serve modern formats at exact display sizes — no 4MB hero images.</p>
+            <button class="code-copy" data-copy="sharp -i hero.png -o hero.webp --webp"><code>sharp -i hero.png -o hero.webp</code><span class="copy-hint">copy</span></button>
+          </article>
+
+          <article class="qa-card reveal">
+            <svg class="qa-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M2 8h20" stroke="currentColor" stroke-width="2"/><path d="M9 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>Playwright</h3>
+            <p>Headless browser testing — click through flows, catch broken interactions, and screenshot every breakpoint before shipping.</p>
+            <button class="code-copy" data-copy="npx playwright test"><code>npx playwright test</code><span class="copy-hint">copy</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Built by <strong>Killian Zabania</strong> · 2026</p>
+      <a href="#top" data-nav class="dir-link">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/demos.js" defer></script>
+</body>
+</html>
